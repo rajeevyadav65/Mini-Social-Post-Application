@@ -1,6 +1,7 @@
 import 'dotenv/config';
+import 'express'; // Vercel detects Express from the entry file.
 import mongoose from 'mongoose';
-import { createApp } from './app.js';
+import { createApp } from './create-app.js';
 
 const { MONGODB_URI, JWT_SECRET, PORT = 5000 } = process.env;
 if (!MONGODB_URI || !JWT_SECRET) {
@@ -9,4 +10,4 @@ if (!MONGODB_URI || !JWT_SECRET) {
 }
 
 await mongoose.connect(MONGODB_URI);
-createApp().listen(PORT, () => console.log(`API running on port ${PORT}`));
+createApp().listen(PORT, () => console.log('API running on port ' + PORT));
